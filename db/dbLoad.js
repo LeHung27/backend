@@ -25,6 +25,8 @@ async function dbLoad() {
   const mapFakeId2RealId = {};
   for (const user of userModels) {
     userObj = new User({
+      login_name: user.login_name || `${user.first_name.toLowerCase()}_${user.last_name.toLowerCase()}`,
+      password: user.password || "password123",
       first_name: user.first_name,
       last_name: user.last_name,
       location: user.location,
